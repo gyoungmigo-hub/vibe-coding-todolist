@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 목록</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <h1>할 일 목록</h1>
+      <p class="subtitle">오늘 해야 할 일을 관리하세요 · 당일 새벽 6시 알람</p>
+    </header>
+
+    <nav class="view-tabs" id="viewTabs">
+      <button type="button" class="view-tab active" data-view="list">목록</button>
+      <button type="button" class="view-tab" data-view="month">월</button>
+      <button type="button" class="view-tab" data-view="week">주</button>
+      <button type="button" class="view-tab" data-view="day">일</button>
+    </nav>
+
+    <div class="alarm-banner hidden" id="alarmBanner"></div>
+    <button type="button" class="alarm-permission-btn hidden" id="alarmPermissionBtn">
+      알람 알림 허용하기
+    </button>
+
+    <section class="view-panel" id="listPanel">
+      <form class="todo-form" id="todoForm">
+        <div class="todo-form-row">
+          <input
+            type="text"
+            id="todoInput"
+            class="todo-input"
+            placeholder="새 할 일을 입력하세요..."
+            autocomplete="off"
+            maxlength="200"
+          >
+          <button type="submit" class="btn btn-add">추가</button>
+        </div>
+        <input
+          type="datetime-local"
+          id="todoDateTime"
+          class="todo-datetime-input"
+          aria-label="날짜 및 시간"
+        >
+      </form>
+
+      <div class="stats" id="stats">
+        <span id="totalCount">전체 0</span>
+        <span id="doneCount">완료 0</span>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+      <p class="empty-message" id="emptyMessage">할 일이 없습니다. 새로운 할 일을 추가해 보세요!</p>
+    </section>
+
+    <section class="view-panel hidden" id="calendarPanel">
+      <div class="calendar-nav">
+        <button type="button" class="cal-nav-btn" id="calPrev" aria-label="이전">‹</button>
+        <h2 class="calendar-title" id="calTitle"></h2>
+        <button type="button" class="cal-nav-btn" id="calNext" aria-label="다음">›</button>
+        <button type="button" class="btn btn-today" id="calToday">오늘</button>
+      </div>
+      <div id="calendarContainer"></div>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
